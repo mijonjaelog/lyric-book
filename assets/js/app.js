@@ -233,8 +233,6 @@ function drawTrack() {
   paint(document.body, t.theme);
   const row = (k, v) => (v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '');
   const links = t.externalLinks.filter((l) => webUrl(l.url));
-  const order = multi ? sibs : inOrder(), i = order.indexOf(t);
-  const pv = order[i - 1], nx = order[i + 1];
   // 제목 길이에 따라 활자 크기를 맞춘다 (한글은 폭이 넓다)
   const len = Math.max(...t.title.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (/[ᄀ-힣一-鿿ぁ-ヿ]/.test(c) ? 1.15 : 0.9), 0)), 3);
   view.innerHTML = `
@@ -273,12 +271,7 @@ function drawTrack() {
     </div>
     <p class="lnote" id="lnote"></p>
     <div class="lyrics" id="ly"></div>` : `<p class="notice">${ly ? (t.categories.includes('INSTRUMENTAL') ? '연주곡입니다.' : '가사 등록 전입니다.') : '가사를 불러오지 못했습니다. 새로고침해 주세요.'}</p>`}
-  </section>
-  <nav class="pn" aria-label="다른 곡">
-    ${pv ? `<a href="${href(pv)}" data-link rel="prev"><small>이전 곡</small>${esc(pv.title)}</a>` : ''}
-    ${nx ? `<a href="${href(nx)}" data-link rel="next"><small>다음 곡</small>${esc(nx.title)}</a>` : ''}
-    <a href="./" data-link class="back"><small>${esc(db.site.title)}</small>전체 디스코그래피</a>
-  </nav>${footer()}`;
+  </section>${footer()}`;
   setHead(`${t.title} — ${artistShort(t)} | ${db.site.name}`);
   drawLyrics(); setSize(size);
 }
