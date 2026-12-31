@@ -28,7 +28,7 @@ function Save-Sync($q, $r) {
   $file = "$Root\data\tracks.json"; $json = [IO.File]::ReadAllText($file, $utf8)
   $tracks = @(ConvertFrom-Json $json | ForEach-Object { $_ })
   if ($slug -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $tracks.slug -cnotcontains $slug) { Send-Text $r 400 '등록되지 않은 곡입니다.'; return }
-  if ($lrc -notmatch '^\[\d+:\d\d\.\d\d\]') { Send-Text $r 400 'LRC 형식이 아닙니다.'; return }
+  if ($lrc -notmatch '(?m)^\[\d+:\d\d\.\d\d\]') { Send-Text $r 400 'LRC 형식이 아닙니다.'; return }
   $rel = "assets/lyrics-sync/$slug.lrc"
   # 해당 곡 항목 안의 lyricsSync 값만 바꾼다. 다른 내용과 줄 모양은 그대로 둔다.
   $rx = New-Object Text.RegularExpressions.Regex ('("slug"\s*:\s*"' + $slug + '"(?:(?!"slug"\s*:)[\s\S])*?"lyricsSync"\s*:\s*)(?:null|"[^"]*")')

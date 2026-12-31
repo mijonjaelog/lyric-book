@@ -24,14 +24,18 @@ export function parseText(text) {
 
 export function parseLrc(text) {
   const out = [];
+  let untimed = false; // 시간 없이 자리만 적어 둔 줄이 있으면 파일에 적힌 순서를 지킨다
   const offset = Number(text.match(/^\[offset:\s*([+-]?\d+)\s*\]/im)?.[1] || 0) / 1000;
   for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const stamps = [...line.matchAll(/\[(\d+):(\d{1,2}(?:[.:]\d{1,3})?)\]/g)];
-    if (!stamps.length) continue;
+    if (!stamps.length) {
+      if (line.trim() && !/^\s*\[[a-z#]+:.*\]\s*$/i.test(line)) { untimed = true; out.push({ time: null, text: line.trim() }); }
+      continue;
+    }
     const body = line.replace(/\[\d+:\d{1,2}(?:[.:]\d{1,3})?\]/g, '').replace(/<\d+:\d+(?:\.\d+)?>/g, '').trim();
     for (const s of stamps) out.push({ time: Math.max(0, +s[1] * 60 + parseFloat(s[2].replace(':', '.')) - offset), text: body });
   }
-  return out.sort((a, b) => a.time - b.time);
+  return untimed ? out : out.sort((a, b) => a.time - b.time);
 }
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -40,13 +44,13 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 function attachSync(lines, entries) {
   let at = 0;
   for (const e of entries) {
-    if (!Number.isFinite(e.time)) continue;
-    if (Number.isInteger(e.line)) { if (lines[e.line]) lines[e.line].time = e.time; continue; }
+    const timed = Number.isFinite(e.time);
+    if (Number.isInteger(e.line)) { if (timed && lines[e.line]) lines[e.line].time = e.time; continue; }
     const key = norm(e.text);
     if (!key) continue;
     const i = lines.findIndex((l, n) => n >= at && norm(l.original) === key);
     if (i < 0) continue;
-    lines[i].time = e.time;
+    if (timed) lines[i].time = e.time;
     at = i + 1;
   }
 }

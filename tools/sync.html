@@ -52,6 +52,7 @@ kbd { font: 600 13px Archivo, sans-serif; border: 1px solid #999; padding: 1px 7
   <div class="r">
     <button type="button" id="tap">재생 시작</button>
     <button type="button" class="tb" id="undo">한 줄 되돌리기</button>
+    <button type="button" class="tb" id="skip">이 줄 건너뛰기</button>
     <button type="button" class="tb" id="less">전체 0.1초 당기기</button>
     <button type="button" class="tb" id="more">전체 0.1초 늦추기</button>
     <button type="button" class="tb" id="clear">모두 지우기</button>
@@ -60,7 +61,7 @@ kbd { font: 600 13px Archivo, sans-serif; border: 1px solid #999; padding: 1px 7
   </div>
   <p id="msg" role="status"></p>
 </header>
-<p class="keys"><kbd>Space</kbd>줄이 시작될 때 누르기 &nbsp; <kbd>Backspace</kbd>한 줄 되돌리기 &nbsp; <kbd>P</kbd>재생/일시정지 &nbsp; <kbd>←</kbd><kbd>→</kbd>3초 이동 &nbsp; 가사를 누르면 그 줄부터 다시 찍고, 시간을 누르면 그 지점을 재생합니다.</p>
+<p class="keys"><kbd>Space</kbd>줄이 시작될 때 누르기 &nbsp; <kbd>Backspace</kbd>한 줄 되돌리기 &nbsp; <kbd>↓</kbd>이 줄 비워 두고 넘어가기 &nbsp; <kbd>P</kbd>재생/일시정지 &nbsp; <kbd>←</kbd><kbd>→</kbd>3초 이동 &nbsp; 가사를 누르면 그 줄부터 다시 찍고, 시간을 누르면 그 지점을 재생합니다.</p>
 <div id="lines"></div>
 <script type="module">
 import { load, db, playable, esc } from './assets/js/data.js';
@@ -86,7 +87,7 @@ async function open(id) {
   if (draft?.words === words()) { times = draft.times; dirty = true; }
   audio.src = new URL(t.audioSrc, document.baseURI).href;
   audio.playbackRate = audio.defaultPlaybackRate = +$('#rate').value;
-  cur = times.findIndex((x) => x == null); if (cur < 0) cur = times.length;
+  cur = times.findLastIndex((x) => x != null) + 1; // 일부러 비운 줄은 지나친다
   draw();
   say(dirty ? '저장하지 않은 작업을 이어서 불러왔습니다.' : had ? '등록된 싱크를 불러왔습니다.' : '재생을 시작하고, 각 줄이 들리기 시작할 때 스페이스바를 누르세요.');
 }
@@ -124,6 +125,10 @@ function tap() {
   if (cur === times.length) say('모든 줄을 찍었습니다. 처음부터 들어 보며 확인한 뒤 저장하세요.');
   else say('');
 }
+function skip() {
+  if (cur >= times.length) return;
+  cur++; paint(true); say(cur === times.length ? '마지막 줄입니다. 저장할 수 있습니다.' : '');
+}
 function undo() {
   if (!cur) return;
   cur--; times[cur] = null; keep(); paint(true);
@@ -136,18 +141,21 @@ function shift(d) {
   keep(); paint(); say(`전체 시간을 ${Math.abs(d)}초 ${d < 0 ? '당겼습니다' : '늦췄습니다'}.`);
 }
 
-// 빠진 줄이나 뒤바뀐 시간이 있으면 다른 줄에 잘못 연결되므로 저장하지 않는다
+// 비어 있는 줄은 괜찮지만, 시간이 뒤바뀐 줄은 저장하지 않는다
 function check() {
-  const last = times.findLastIndex((x) => x != null);
-  if (last < 0) { say('아직 찍은 줄이 없습니다.', true); return false; }
-  for (let i = 0; i <= last; i++) {
-    const miss = times[i] == null, back = !miss && i && times[i] < times[i - 1];
-    if (miss || back) { cur = i; paint(true); say(miss ? `${i + 1}번째 줄의 시간이 비어 있습니다.` : `${i + 1}번째 줄이 앞줄보다 빠릅니다. 다시 찍어 주세요.`, true); return false; }
+  if (!times.some((x) => x != null)) { say('아직 찍은 줄이 없습니다.', true); return false; }
+  let before = -1;
+  for (let i = 0; i < times.length; i++) {
+    if (times[i] == null) continue;
+    if (times[i] < before) { cur = i; paint(true); say(`${i + 1}번째 줄이 앞줄보다 빠릅니다. 다시 찍어 주세요.`, true); return false; }
+    before = times[i];
   }
   return true;
 }
-const lrc = () => `${ly.lines.filter((l) => times[l.i] != null).map((l) => `[${stamp(times[l.i])}]${l.original}`).join('\n')}\n`;
-function done(text) { dirty = false; try { localStorage.removeItem(key()); } catch { /* 무시 */ } const left = times.filter((x) => x == null).length; say(text + (left ? ` 뒤쪽 ${left}줄은 아직 시간이 없습니다.` : '')); }
+// 비운 줄도 시간 없이 적어 둔다. 같은 가사가 반복될 때 다른 줄에 연결되지 않게 하기 위해서다.
+const lrc = () => `${ly.lines.map((l) => (times[l.i] == null ? l.original : `[${stamp(times[l.i])}]${l.original}`)).join('\n')}\n`;
+const blanks = () => { const n = times.filter((x) => x == null).length; return n ? ` ${n}줄은 시간 없이 비워 두었습니다.` : ''; };
+function done(text) { dirty = false; try { localStorage.removeItem(key()); } catch { /* 무시 */ } say(text + blanks()); }
 async function save() {
   if (!check()) return;
   try {
@@ -161,10 +169,10 @@ function down() {
   if (!check()) return;
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([lrc()], { type: 'text/plain' })), download: `${t.slug}.lrc` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  say(`${t.slug}.lrc 를 내려받았습니다. assets/lyrics-sync 폴더에 넣고 tracks.json 의 lyricsSync 에 경로를 적어 주세요.`);
+  say(`${t.slug}.lrc 를 내려받았습니다. assets/lyrics-sync 폴더에 넣고 tracks.json 의 lyricsSync 에 경로를 적어 주세요.${blanks()}`);
 }
 
-$('#play').onclick = toggle; $('#tap').onclick = tap; $('#undo').onclick = undo; $('#save').onclick = save; $('#down').onclick = down;
+$('#play').onclick = toggle; $('#tap').onclick = tap; $('#undo').onclick = undo; $('#skip').onclick = skip; $('#save').onclick = save; $('#down').onclick = down;
 $('#less').onclick = () => shift(-0.1); $('#more').onclick = () => shift(0.1);
 $('#clear').onclick = () => { if (confirm('찍은 시간을 모두 지울까요? 저장된 LRC 파일은 다시 저장할 때까지 그대로입니다.')) { times.fill(null); cur = 0; audio.pause(); audio.currentTime = 0; keep(); paint(true); } };
 $('#rate').onchange = (e) => { audio.playbackRate = audio.defaultPlaybackRate = +e.target.value; e.target.blur(); };
@@ -182,7 +190,7 @@ $('#lines').onclick = (e) => {
 };
 addEventListener('keydown', (e) => {
   if (e.target.matches('select') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const f = { ' ': tap, Backspace: undo, p: toggle, P: toggle, 'ㅔ': toggle, ArrowLeft: () => { audio.currentTime = Math.max(0, audio.currentTime - 3); }, ArrowRight: () => { audio.currentTime += 3; } }[e.key] || (e.code === 'KeyP' ? toggle : null);
+  const f = { ' ': tap, Backspace: undo, ArrowDown: skip, p: toggle, P: toggle, 'ㅔ': toggle, ArrowLeft: () => { audio.currentTime = Math.max(0, audio.currentTime - 3); }, ArrowRight: () => { audio.currentTime += 3; } }[e.key] || (e.code === 'KeyP' ? toggle : null);
   if (!f) return;
   e.preventDefault();
   if (!e.repeat || e.key.startsWith('Arrow')) f();
