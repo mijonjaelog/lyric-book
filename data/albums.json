@@ -17,5 +17,11 @@
     "title": "WRONG TURN — ORIGINAL THEME SONGS",
     "artists": ["ryu-yi-jun", "yoo-je-ha", "cha-jae-heon"],
     "releaseDate": null
+  },
+  {
+    "id": "hangyeoldae-sharehouse",
+    "title": "HANGYEOLDAE SHAREHOUSE",
+    "artists": ["yoon-ha-bin", "kang-si-heon", "han-tae-gyeom", "han-si-woo", "han-hae-on"],
+    "releaseDate": null
   }
 ]
