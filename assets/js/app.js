@@ -418,7 +418,13 @@ async function mark(force) {
     if (!follow || Date.now() < handsOff || player.audio.paused || (!box && !listen.hidden)) continue;
     const r = el.getBoundingClientRect(), behavior = calm.matches ? 'instant' : 'smooth';
     if (box) box.scrollTo({ top: box.scrollTop + r.top - box.getBoundingClientRect().top - box.clientHeight * 0.4, behavior });
-    else scrollTo({ top: scrollY + r.top - innerHeight * 0.42, behavior });
+    else {
+      // 이미 잘 보이는 줄이면 그대로 둔다. 거꾸로 올릴 때도 가사 첫머리 위로는 끌어올리지 않는다.
+      const bar = $('.ltools', view)?.offsetHeight || 0, line = innerHeight * 0.42;
+      if (r.top >= bar + 8 && r.top <= line + 4) continue;
+      const head = scrollY + h.getBoundingClientRect().top - bar - 24, to = scrollY + r.top - line;
+      scrollTo({ top: to < scrollY ? Math.min(scrollY + r.top - bar - 24, Math.max(to, head)) : to, behavior });
+    }
   }
 }
 
