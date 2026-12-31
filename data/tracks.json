@@ -187,7 +187,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/one-time-only.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/one-time-only.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#3a1214", "ink": "#eee6e0", "paper": "#100e0d", "paperInk": "#eee6e0", "accent": "#e0625a" },
@@ -218,7 +218,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/play-with-fire.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/play-with-fire.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#120d0c", "ink": "#f3e9e2", "paper": "#1d1514", "paperInk": "#f3e9e2", "accent": "#f05a4c" },
@@ -249,7 +249,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/out-of-frame.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/out-of-frame.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#14110f", "ink": "#f2ede5", "paper": "#efe9df", "paperInk": "#1a1715", "accent": "#ad3a07" },
@@ -280,7 +280,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/five-ways.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/five-ways.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#1d140c", "ink": "#f0dcb8", "paper": "#271b11", "paperInk": "#f0dcb8", "accent": "#d9a45b" },
@@ -371,7 +371,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/wrong-turn.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/wrong-turn.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#0b0b0c", "ink": "#e8e4de", "paper": "#171718", "paperInk": "#e8e4de", "accent": "#e5605a" },
@@ -402,7 +402,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/just-tonight.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/just-tonight.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#050b18", "ink": "#dcecff", "paper": "#0a1730", "paperInk": "#dcecff", "accent": "#5bb4ff" },
@@ -433,7 +433,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/dont-fix-that.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/dont-fix-that.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#19060a", "ink": "#f6e5e4", "paper": "#f0e4e2", "paperInk": "#2a0a10", "accent": "#a31626" },
@@ -464,7 +464,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/put-it-back.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/put-it-back.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#141414", "ink": "#f0f0ee", "paper": "#e8e8e5", "paperInk": "#161616", "accent": "#555552" },
