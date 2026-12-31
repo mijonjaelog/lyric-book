@@ -127,7 +127,7 @@ function drawHome() {
   const opts = (list, cur, all) => `<option value="">${all}</option>` + list.map((x) => `<option value="${esc(x.id)}"${x.id === cur ? ' selected' : ''}>${esc(x.nameKo ? `${x.name} (${x.nameKo})` : x.name)}</option>`).join('');
   view.innerHTML = `
   <header class="mast">
-    <h1><span>MIJONJAELOG</span> <span>: LYRIC BOOK</span></h1>
+    <h1><a href="./" data-link aria-label="MIJONJAELOG : LYRIC BOOK 메인으로"><span>MIJONJAELOG</span> <span>: LYRIC BOOK</span></a></h1>
     <p class="brand">${brand()}</p>
   </header>
   <form class="tools" role="search" id="tools">
@@ -218,7 +218,7 @@ function drawTrack() {
   // 제목 길이에 따라 활자 크기를 맞춘다 (한글은 폭이 넓다)
   const len = Math.max(...t.title.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (/[ᄀ-힣一-鿿ぁ-ヿ]/.test(c) ? 1.15 : 0.9), 0)), 3);
   view.innerHTML = `
-  <nav class="top"><a href="./" data-link>전체 디스코그래피</a><a href="./" data-link class="home">${brand()}</a></nav>
+  <nav class="top"><a href="./" data-link class="logo" aria-label="MIJONJAELOG : LYRIC BOOK 메인으로">MIJONJAELOG : LYRIC BOOK</a><a href="./" data-link class="home">${brand()}</a></nav>
   <header class="hero">
     <div class="hero-cover">${pack(t)}</div>
     <div class="hero-text">
