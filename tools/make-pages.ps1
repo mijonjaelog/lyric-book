@@ -23,6 +23,11 @@ function Remove-Id3($path) {
   Write-Host "  태그 제거: $(Split-Path $path -Leaf)"
 }
 Get-ChildItem -LiteralPath (Join-Path $root 'assets/audio') -Filter *.mp3 | ForEach-Object { Remove-Id3 $_.FullName }
+# 비트레이트가 변하는 MP3 는 재생 위치를 옮길 때 싱크가 어긋난다
+Get-ChildItem -LiteralPath (Join-Path $root 'assets/audio') -Filter *.mp3 | ForEach-Object {
+  $s = [IO.File]::OpenRead($_.FullName); $b = New-Object byte[] 200; [void]$s.Read($b, 0, 200); $s.Close()
+  if ([Text.Encoding]::ASCII.GetString($b) -cmatch 'Xing|VBRI') { Write-Host "  [확인] 고정 비트레이트(CBR)로 바꿔야 싱크가 맞습니다: $($_.Name)" -ForegroundColor Yellow }
+}
 
 $site = Read-Json 'data/site.json'
 $tracks = @(Read-Json 'data/tracks.json' | ForEach-Object { $_ })

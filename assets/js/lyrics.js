@@ -107,9 +107,11 @@ export function lyricsText(t, ly, mode) {
   return `${t.title}${t.subtitle ? ` — ${t.subtitle}` : ''}\n${artistName(t) ? `${artistName(t)}\n` : ''}\n${body}\n`;
 }
 
+// 손으로 찍은 시간은 실제 노래보다 조금 늦으므로 그만큼 먼저 켠다 (초)
+export const LEAD = 0.2;
 // 현재 시간에 해당하는 줄 번호 (없으면 -1)
 export function lineAt(ly, time) {
   let hit = -1, best = -1;
-  for (const l of ly.lines) if (l.time != null && l.time <= time + 0.05 && l.time >= best) { best = l.time; hit = l.i; }
+  for (const l of ly.lines) if (l.time != null && l.time <= time + LEAD && l.time >= best) { best = l.time; hit = l.i; }
   return hit;
 }

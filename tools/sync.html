@@ -65,7 +65,7 @@ kbd { font: 600 13px Archivo, sans-serif; border: 1px solid #999; padding: 1px 7
 <div id="lines"></div>
 <script type="module">
 import { load, db, playable, esc } from './assets/js/data.js';
-import { loadLyrics } from './assets/js/lyrics.js';
+import { loadLyrics, LEAD } from './assets/js/lyrics.js';
 
 const $ = (s) => document.querySelector(s), audio = new Audio();
 let t, ly, times = [], cur = 0, lit = -1, dirty = false;
@@ -204,7 +204,7 @@ for (const n of ['play', 'pause', 'ended']) audio.addEventListener(n, label);
     $('#clock').textContent = `${stamp(now)}`;
     if (document.activeElement !== $('#pos') || !audio.paused) $('#pos').value = audio.duration ? (now / audio.duration) * 1000 : 0;
     $('#pos').style.setProperty('--p', `${$('#pos').value / 10}%`);
-    let on = -1; times.forEach((x, i) => { if (x != null && x <= now + 0.05 && !audio.paused) on = i; });
+    let on = -1; times.forEach((x, i) => { if (x != null && x <= now + LEAD && !audio.paused) on = i; });
     if (on !== lit) {
       document.querySelector('#lines .on')?.classList.remove('on');
       const li = document.querySelector(`#lines li[data-i="${on}"]`); li?.classList.add('on');

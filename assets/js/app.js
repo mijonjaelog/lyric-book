@@ -1,5 +1,5 @@
 import { db, load, esc, fmt, fmtDate, webUrl, artistName, artistShort, href, albumTracks, SORTS, inOrder, playable, embedUrl } from './data.js';
-import { MODES, loadLyrics, renderLyrics, lyricsText, lineAt } from './lyrics.js';
+import { MODES, loadLyrics, renderLyrics, lyricsText, lineAt, LEAD } from './lyrics.js';
 import { player, store } from './player.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -547,7 +547,7 @@ document.addEventListener('click', (e) => {
   const ln = e.target.closest('.ln[data-time]');
   if (ln && !String(getSelection())) seekLine(ln);
 });
-function seekLine(ln) { handsOff = 0; playTrack(listen.contains(ln) ? player.current : page.t, +ln.dataset.time); }
+function seekLine(ln) { handsOff = 0; playTrack(listen.contains(ln) ? player.current : page.t, Math.max(0, ln.dataset.time - LEAD)); }
 document.addEventListener('input', (e) => {
   if (e.target.matches('.volr')) player.setVolume(+e.target.value);
   if (e.target.matches('.seek')) {
@@ -572,6 +572,10 @@ player.addEventListener('track', onTrack);
 player.addEventListener('queue', drawQueue);
 player.addEventListener('state', onState);
 player.addEventListener('time', onTime);
+// timeupdate 는 1초에 네 번쯤만 오므로, 재생 중에는 화면이 그려질 때마다 가사 위치를 확인한다
+let beat = 0;
+const pulse = () => { beat = player.playing ? requestAnimationFrame(pulse) : 0; mark(); };
+player.addEventListener('state', () => { if (player.playing && !beat) pulse(); });
 
 // ── 시작 ────────────────────────────────────────────
 drawPlayer();
