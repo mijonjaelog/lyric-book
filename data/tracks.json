@@ -125,7 +125,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/no-strings.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/no-strings.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#211b24", "ink": "#efe4e0", "paper": "#e9dfdb", "paperInk": "#2a2029", "accent": "#7b1f3d" },
@@ -156,7 +156,7 @@
     "audioFormat": "mp3",
     "externalLinks": [],
     "lyrics": "lyrics/off-rhythm.txt",
-    "lyricsSync": null,
+    "lyricsSync": "assets/lyrics-sync/off-rhythm.lrc",
     "intro": [],
     "theme": {
       "colors": { "ground": "#0a1730", "ink": "#dfe8f5", "paper": "#dfe6ef", "paperInk": "#0a1730", "accent": "#2a5ba8" },
