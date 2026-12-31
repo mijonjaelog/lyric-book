@@ -11,5 +11,11 @@
     "title": "SEORIM UNIVERSITY OST",
     "artists": [],
     "releaseDate": null
+  },
+  {
+    "id": "wrong-turn",
+    "title": "WRONG TURN — ORIGINAL THEME SONGS",
+    "artists": ["ryu-yi-jun", "yoo-je-ha", "cha-jae-heon"],
+    "releaseDate": null
   }
 ]

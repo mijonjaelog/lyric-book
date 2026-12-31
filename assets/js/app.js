@@ -355,13 +355,20 @@ function syncPlayButtons() {
   $$('.pb', view).forEach((b) => {
     const cur = player.current, mine = b.dataset.act === 'track' ? cur?.id === b.dataset.id : !!cur && cur.album === b.dataset.id;
     const on = mine && player.playing;
+    b.toggleAttribute('data-cur', mine);
     swap(b, on ? 'pause' : 'play', on ? '일시정지' : b.dataset.label);
   });
+  setProg();
+}
+function setProg() {
+  const d = player.duration, n = d ? (player.audio.currentTime / d) * 100 : 0;
+  $$('[data-act=toggle], .pb[data-cur]').forEach((b) => b.style.setProperty('--prog', n.toFixed(2)));
 }
 let dragging = false;
 function onTime() {
   if (!player.current) return;
   const d = player.duration, c = player.audio.currentTime;
+  setProg();
   for (const r of [bar, listen]) {
     $$('.seek', r).forEach((s) => {
       if (!dragging) s.value = d ? (c / d) * 1000 : 0;

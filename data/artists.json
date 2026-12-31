@@ -4,5 +4,8 @@
   { "id": "kang-si-heon", "name": "KANG SIHEON", "nameKo": "강시헌", "type": "character", "worlds": ["hangyeoldae-sharehouse"] },
   { "id": "han-tae-gyeom", "name": "HAN TAEGYEOM", "nameKo": "한태겸", "type": "character", "worlds": ["hangyeoldae-sharehouse"] },
   { "id": "han-si-woo", "name": "HAN SIWOO", "nameKo": "한시우", "type": "character", "worlds": ["hangyeoldae-sharehouse"] },
-  { "id": "han-hae-on", "name": "HAN HAEON", "nameKo": "한해온", "type": "character", "worlds": ["hangyeoldae-sharehouse"] }
+  { "id": "han-hae-on", "name": "HAN HAEON", "nameKo": "한해온", "type": "character", "worlds": ["hangyeoldae-sharehouse"] },
+  { "id": "ryu-yi-jun", "name": "RYU YI-JUN", "nameKo": "류이준", "type": "character", "worlds": ["real-one"] },
+  { "id": "yoo-je-ha", "name": "YOO JE-HA", "nameKo": "유제하", "type": "character", "worlds": ["real-one"] },
+  { "id": "cha-jae-heon", "name": "CHA JAE-HEON", "nameKo": "차재헌", "type": "character", "worlds": ["real-one"] }
 ]
