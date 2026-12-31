@@ -1,0 +1,4 @@
+# 비공개 빌드 파이프라인 — 원본 코드를 잠그는(난독화) 스크립트와 키를 깃허브에 올리지 않는다.
+tools/build-lock.ps1
+tools/make-waves.ps1
+tools/publish-prep.ps1
