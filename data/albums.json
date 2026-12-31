@@ -1,0 +1,15 @@
+[
+  {
+    "id": "sober",
+    "title": "SOBER",
+    "artists": ["choi-yo-han"],
+    "cover": "assets/covers/sober.jpg",
+    "releaseDate": null
+  },
+  {
+    "id": "seorim-university-ost",
+    "title": "SEORIM UNIVERSITY OST",
+    "artists": [],
+    "releaseDate": null
+  }
+]

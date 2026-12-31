@@ -1,0 +1,90 @@
+{
+  "language": "en",
+  "sections": [
+    { "label": "Intro", "lines": [
+        { "original": "Yeah, I remember.", "translation": "그래, 기억나." },
+        { "original": "So what?", "translation": "그래서 뭐." }
+      ] },
+    { "label": "Verse 1", "lines": [
+        { "original": "Clean white collar, expensive taste", "translation": "깔끔한 셔츠 깃, 비싼 취향" },
+        { "original": "Never been the one who had to chase", "translation": "내가 먼저 매달려 본 적은 없지." },
+        { "original": "One little smile, and I get my way", "translation": "한 번 웃어주면 뭐든 내 뜻대로 됐으니까." },
+        { "original": "Never had to mean a word I say", "translation": "내가 뱉은 말에 진심을 담을 필요도 없었고." },
+        { "original": "You can call me trouble, call me vain", "translation": "쓰레기라 해도 좋고, 잘난 척한다고 해도 좋아." },
+        { "original": "Say you'll never speak to me again", "translation": "다시는 나랑 말도 안 섞겠다고 해." },
+        { "original": "I don't need a reason, I don't need a name", "translation": "이유도 필요 없고, 이름 따위 알 필요도 없지." },
+        { "original": "Funny how I always win the game", "translation": "웃기지. 결국 이기는 건 항상 나였으니까." }
+      ] },
+    { "label": "Pre-Chorus", "lines": [
+        { "original": "One more glass, one stupid bet", "translation": "술 한 잔 더, 그 멍청한 내기 하나." },
+        { "original": "A night I should've learned to forget", "translation": "진작 잊어버렸어야 할 그날 밤." },
+        { "original": "Don't read a thing into what I said", "translation": "내가 했던 말에 의미 부여하지 마." },
+        { "original": "So why's it running through my head?", "translation": "근데 왜 자꾸 내 머릿속을 맴도는데?" }
+      ] },
+    { "label": "Chorus", "lines": [
+        { "original": "Blame it on the liquor,", "translation": "술 탓으로 돌려." },
+        { "original": "Blame it on the night.", "translation": "그날 밤 탓으로 돌려." },
+        { "original": "I was drunk when I met you,", "translation": "널 처음 만났을 땐 취해 있었으니까." },
+        { "original": "But I'm sober tonight.", "translation": "근데 오늘 밤은 맨정신이야." },
+        { "original": "No, you're not my type.", "translation": "아니, 넌 내 취향도 아니야." },
+        { "original": "So why are you on my mind?", "translation": "근데 왜 자꾸 네 생각이 나냐고." },
+        { "original": "Damn it, I'm sober.", "translation": "아, 씨x. 나 맨정신인데." },
+        { "original": "That's the fucking problem.", "translation": "그게 빌어먹을 문제라고." }
+      ] },
+    { "label": "Post-Chorus", "lines": [
+        { "original": "Sober, sober", "translation": "맨정신이야, 분명 맨정신인데." },
+        { "original": "What's my excuse tonight?", "translation": "오늘 밤엔 무슨 핑계를 대지?" },
+        { "original": "Sober, sober", "translation": "맨정신이야, 맨정신이라고." },
+        { "original": "I swear I'm doing fine", "translation": "진짜 아무렇지도 않다니까." }
+      ] },
+    { "label": "Verse 2", "lines": [
+        { "original": "Two thirteen, I'm wide awake", "translation": "새벽 두 시 십삼 분, 잠은 다 잤네." },
+        { "original": "Three little words I can't make myself say", "translation": "그 짧은 세 단어를 차마 입 밖에 내질 못해." },
+        { "original": "Type it out, then hit delete", "translation": "적었다가, 다시 지워." },
+        { "original": "Put the phone down, count to three", "translation": "휴대폰을 내려놓고 셋까지 세어 봐." },
+        { "original": "Maybe it's the silence getting loud", "translation": "그냥 이 적막이 너무 신경 쓰이는 걸지도 몰라." },
+        { "original": "Maybe I just hate being left out", "translation": "아니면 나만 뒷전인 게 마음에 안 드는 거겠지." },
+        { "original": "If I ask about that assignment", "translation": "내가 그 과제 얘기로 연락하더라도." },
+        { "original": "That's all it is, don't get excited", "translation": "딱 거기까지니까, 괜히 설레발 치지 마." }
+      ] },
+    { "label": "Pre-Chorus", "lines": [
+        { "original": "No more drinks, no alibi", "translation": "술도 없고, 핑곗거리도 없어." },
+        { "original": "Nothing in my glass tonight", "translation": "오늘 밤 내 잔은 비어 있어." },
+        { "original": "I could leave it, I could let it slide", "translation": "그냥 내버려 둬도 되잖아. 모른 척 넘기면 되잖아." },
+        { "original": "So why the hell can't I?", "translation": "근데 대체 왜 그게 안 되는데?" }
+      ] },
+    { "label": "Chorus", "lines": [
+        { "original": "Blame it on the liquor,", "translation": "술 탓으로 돌려." },
+        { "original": "Blame it on the night.", "translation": "그날 밤 탓으로 돌려." },
+        { "original": "I was drunk when I met you,", "translation": "널 처음 만났을 땐 취해 있었으니까." },
+        { "original": "But I'm sober tonight.", "translation": "근데 오늘 밤은 맨정신이야." },
+        { "original": "No, you're not my type.", "translation": "아니, 넌 내 취향도 아니야." },
+        { "original": "So why are you on my mind?", "translation": "근데 왜 자꾸 네 생각이 나냐고." },
+        { "original": "Damn it, I'm sober.", "translation": "아, 씨x. 나 맨정신인데." },
+        { "original": "That's the fucking problem.", "translation": "그게 빌어먹을 문제라고." }
+      ] },
+    { "label": "Bridge", "lines": [
+        { "original": "I don't wait for anybody", "translation": "난 누굴 기다리고 그러는 사람 아니야." },
+        { "original": "I don't check if they're online", "translation": "접속했나 확인하고 그러지도 않아." },
+        { "original": "I don't care who you're out with", "translation": "네가 누구랑 만나든 관심 없어." },
+        { "original": "I don't care if you don't reply", "translation": "네가 답장을 안 해도 상관없고." },
+        { "original": "It's not like I miss you.", "translation": "딱히 네가 보고 싶은 것도 아니고." },
+        { "original": "It's not like I...", "translation": "내가 뭐, 널…" },
+        { "original": "Fuck.", "translation": "씨x." }
+      ] },
+    { "label": "Final Chorus", "lines": [
+        { "original": "Blame it on the liquor,", "translation": "술 탓으로 돌려." },
+        { "original": "Blame it on the night.", "translation": "그날 밤 탓으로 돌려." },
+        { "original": "I was drunk when I met you,", "translation": "널 처음 만났을 땐 취해 있었으니까." },
+        { "original": "But I'm sober tonight.", "translation": "근데 오늘 밤은 맨정신이야." },
+        { "original": "No, you're not my type.", "translation": "아니, 넌 내 취향도 아니야.", "mark": "strike" },
+        { "original": "So why are you on my mind?", "translation": "근데 왜 자꾸 네 생각이 나냐고." },
+        { "original": "Damn it, I'm sober.", "translation": "아, 씨x. 나 맨정신인데." },
+        { "original": "That's the fucking problem.", "translation": "그게 빌어먹을 문제라고." }
+      ] },
+    { "label": "Outro", "lines": [
+        { "original": "Two thirteen.", "translation": "새벽 두 시 십삼 분." },
+        { "original": "Still haven't hit send.", "translation": "아직도 전송 버튼을 못 눌렀어." }
+      ] }
+  ]
+}
