@@ -1,15 +1,8 @@
 [
   {
-    "id": "sober",
-    "title": "SOBER",
-    "artists": ["choi-yo-han"],
-    "cover": "assets/covers/sober.jpg",
-    "releaseDate": null
-  },
-  {
     "id": "seorim-university-ost",
     "title": "SEORIM UNIVERSITY OST",
-    "artists": [],
+    "artists": ["choi-yo-han"],
     "releaseDate": null
   },
   {
@@ -22,6 +15,12 @@
     "id": "hangyeoldae-sharehouse",
     "title": "HANGYEOLDAE SHAREHOUSE",
     "artists": ["yoon-ha-bin", "kang-si-heon", "han-tae-gyeom", "han-si-woo", "han-hae-on"],
+    "releaseDate": null
+  },
+  {
+    "id": "mistletoe",
+    "title": "MISTLETOE",
+    "artists": [],
     "releaseDate": null
   }
 ]

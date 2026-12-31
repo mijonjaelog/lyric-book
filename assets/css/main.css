@@ -71,11 +71,20 @@ main:focus { outline: 0; }
 .count { display: flex; justify-content: space-between; align-items: center; min-height: 58px; padding: 0 var(--gut); }
 .empty { padding: 12vh var(--gut); min-height: 50vh; display: grid; gap: 16px; justify-items: start; align-content: start; }
 .grid { display: grid; gap: 56px 28px; padding: 0 var(--gut) 90px; grid-template-columns: repeat(auto-fill, minmax(max(240px, 22%), 1fr)); }
+.rel { align-self: start; }
 .cover { display: block; overflow: hidden; }
 .cover img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .cover:hover img { opacity: .9; }
 .info h2 { font-weight: 800; font-stretch: 125%; font-size: 24px; line-height: 1.15; margin-top: 16px; }
 .info h2 a { text-decoration: none; }
+button.cover { width: 100%; padding: 0; border: 0; background: none; }
+.info h2 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; }
+.fold { gap: 8px; }
+.fold svg { width: 16px; height: 16px; transition: transform .2s; }
+.fold .s { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.fold[aria-expanded=true] svg { transform: rotate(180deg); }
+.more .who { margin-top: 16px; }
+.grid:not([data-n="1"]) .rel:not([data-key]) :is(dl, .who) { display: none; }
 .info .who { margin-top: 6px; font-weight: 500; }
 .info dl { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 3px 0; margin-top: 14px; font-size: 14px; }
 .info dt { color: #666; }
@@ -274,8 +283,9 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border: 0; bord
   .tools label:has(select) { flex: 1 1 40%; } .tools select { width: 100%; max-width: none; }
   .tools fieldset { flex-basis: 100%; justify-content: space-between; }
   .grid { gap: 40px 16px; }
-  .grid:not([data-n="1"]) .info dl, .grid:not([data-n="1"]) .info .sub, .grid:not([data-n="1"]) .acts { display: none; }
-  .grid:not([data-n="1"]) .info h2 { font-size: 18px; margin-top: 10px; }
+  .grid:not([data-n="1"]) .info dl, .grid:not([data-n="1"]) .info .sub { display: none; }
+  .grid .acts { gap: 6px 16px; }
+  .grid:not([data-n="1"]) .info h2 { font-size: min(4.1vw, 24px); margin-top: 10px; overflow-wrap: anywhere; }
   .grid:not([data-n="1"]) .tl i { display: none; }
   .grid:not([data-n="1"]) .tl a { grid-template-columns: minmax(0, 1fr); font-size: 15px; line-height: 1.4; }
   .grid:not([data-n="1"]) .tl.pics a { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }

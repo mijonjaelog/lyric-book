@@ -174,29 +174,48 @@ function drawList() {
     const t = ts[0], cover = (multi && a?.cover) ? { ...t, cover: a.cover, coverThumb: null, title: a.title } : t;
     const covers = multi && new Set(ts.map((x) => x.cover)).size > 1; // 곡마다 커버가 다른 앨범
     const uniq = (f) => [...new Set(ts.flatMap(f))].filter(Boolean).join(', ');
-    return `<article class="rel">
-      <a class="cover" href="${href(t)}" data-link aria-label="${esc(t.title)} 가사 보기">${img(cover)}</a>
-      <div class="info">
-        <h2>${multi ? esc(a.title) : `<a href="${href(t)}" data-link>${esc(t.title)}</a>${explicit(t)}`}</h2>
-        ${!multi && t.subtitle ? `<p class="sub" lang="en">${esc(t.subtitle)}</p>` : ''}
-        ${ts.some((x) => x.artistObjs.length) ? `<p class="who">${esc(uniq((x) => x.artistObjs.map((p) => (p.nameKo ? `${p.name} (${p.nameKo})` : p.name))))}</p>` : ''}
-        <dl>
+    const who = ts.some((x) => x.artistObjs.length) ? `<p class="who">${esc(uniq((x) => x.artistObjs.map((p) => (p.nameKo ? `${p.name} (${p.nameKo})` : p.name))))}</p>` : '';
+    const dl = `<dl>
           ${uniq((x) => [x.work]) ? `<dt>작품</dt><dd>${esc(uniq((x) => [x.work]))}</dd>` : ''}
           <dt>세계관</dt><dd>${esc(uniq((x) => x.worldObjs.map((w) => w.name))) || '없음'}</dd>
           <dt>발매일</dt><dd>${fmtDate(multi ? a.releaseDate || t.releaseDate : t.releaseDate)}</dd>
           ${uniq((x) => x.genres) ? `<dt>장르</dt><dd>${esc(uniq((x) => x.genres))}</dd>` : ''}
           <dt>분류</dt><dd>${esc(uniq((x) => x.categories))}</dd>
-        </dl>
-        ${multi ? `<ol class="tl${covers ? ' pics' : ''}">${ts.map((x) => `<li><a href="${href(x)}" data-link><i>${x.trackNumber ?? ''}</i>${covers ? img(x, true) : ''}<b>${esc(x.title)}${explicit(x)}</b><i>${fmt(x.duration)}</i></a></li>`).join('')}</ol>` : ''}
-        <p class="acts">${ts.some(playable) ? (multi
-          ? `${playBtn('albumtoggle', key, '앨범 전체 재생')}`
-          : `${playBtn('track', t.id, '재생')}`) : ''}
-          <a class="tb" href="${href(t)}" data-link>${!multi && t.lyrics ? '가사 보기' : '곡 보기'}</a></p>
+        </dl>`;
+    if (!multi) return `<article class="rel">
+      <a class="cover" href="${href(t)}" data-link aria-label="${esc(t.title)} 가사 보기">${img(cover)}</a>
+      <div class="info">
+        <h2><a href="${href(t)}" data-link>${esc(t.title)}</a>${explicit(t)}</h2>
+        ${t.subtitle ? `<p class="sub" lang="en">${esc(t.subtitle)}</p>` : ''}
+        <p class="acts">${playable(t) ? playBtn('track', t.id, '재생') : ''}
+          <a class="tb" href="${href(t)}" data-link>${t.lyrics ? '가사 보기' : '곡 보기'}</a></p>
+        ${who}${dl}
+      </div></article>`;
+    // 검색 중이거나 결과가 앨범 하나뿐이면 곡이 바로 보이도록 펼쳐 둔다
+    const open = folds.get(key) ?? (groups.size === 1 || !!filters.q.trim()), f = `type="button" data-act="fold" data-id="${esc(key)}" aria-expanded="${open}"`;
+    return `<article class="rel${open ? ' open' : ''}" data-key="${esc(key)}">
+      <button class="cover" ${f} aria-label="${esc(a.title)} 곡 목록">${img(cover)}</button>
+      <div class="info">
+        <h2><button ${f}>${esc(a.title)}</button></h2>
+        <p class="acts">${ts.some(playable) ? playBtn('albumtoggle', key, '앨범 전체 재생') : ''}
+          <button class="tb fold" ${f}>${ts.length}곡${ic('down')}</button></p>
+        <div class="more"${open ? '' : ' hidden'}>
+          <ol class="tl${covers ? ' pics' : ''}">${ts.map((x) => `<li><a href="${href(x)}" data-link><i>${x.trackNumber ?? ''}</i>${covers ? img(x, true) : ''}<b>${esc(x.title)}${explicit(x)}</b><i>${fmt(x.duration)}</i></a></li>`).join('')}</ol>
+          ${who}${dl}
+        </div>
       </div></article>`;
   });
   box.innerHTML = `<div class="count"><span>${hits.length}곡</span>${hits.filter(playable).length > 1 ? '<button type="button" class="tb" data-act="all">목록 전체 재생</button>' : ''}</div>
     <div class="grid" data-n="${Math.min(rows.length, 4)}">${rows.join('')}</div>`;
   syncPlayButtons();
+}
+// 앨범은 접어 두고, 누르면 곡 목록을 펼친다
+const folds = new Map(); // 사용자가 직접 여닫은 상태
+function fold(key) {
+  const r = $$('.rel[data-key]', view).find((x) => x.dataset.key === key), open = r.classList.toggle('open');
+  folds.set(key, open);
+  $('.more', r).hidden = !open;
+  $$('[data-act=fold]', r).forEach((b) => b.setAttribute('aria-expanded', open));
 }
 
 // ── 개별 음원 페이지 ────────────────────────────────
@@ -482,6 +501,7 @@ async function drawListen() {
 const ACT = {
   track: (b) => playTrack(db.tracks.find((t) => t.id === b.dataset.id)),
   album: (b) => playAlbum(b.dataset.id),
+  fold: (b) => fold(b.dataset.id),
   albumtoggle: (b) => (player.current?.album === b.dataset.id ? player.toggle() : playAlbum(b.dataset.id)),
   all: () => { const l = matched().filter(playable); player.start(l[0], l); },
   reset: () => { history.replaceState(history.state, '', ROOT); drawHome(); $('#q').focus(); },
