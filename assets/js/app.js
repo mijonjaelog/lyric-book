@@ -131,11 +131,11 @@ function drawHome() {
     <p class="brand">${brand()}</p>
   </header>
   <form class="tools" role="search" id="tools">
-    <label class="search"><span class="vh">곡 검색</span><input id="q" name="q" type="search" placeholder="곡명, 아티스트, 세계관, 장르 검색" value="${esc(filters.q)}" autocomplete="off"></label>
     <fieldset><legend class="vh">분류</legend>${Object.entries(KINDS).map(([k, [n]]) => `<label><input type="radio" name="kind" value="${k}"${k === filters.kind ? ' checked' : ''}><span>${n}</span></label>`).join('')}</fieldset>
     <label><span class="vh">세계관</span><select id="world" name="world">${opts(db.worlds, filters.world, '모든 세계관')}</select></label>
     <label><span class="vh">아티스트</span><select id="artist" name="artist">${opts(db.artists, filters.artist, '모든 아티스트')}</select></label>
     <label><span class="vh">정렬</span><select id="sort" name="sort"><option value="added">최신 등록순</option><option value="release"${filters.sort === 'release' ? ' selected' : ''}>발매순</option></select></label>
+    <label class="search"><span class="vh">곡 검색</span><input id="q" name="q" type="search" placeholder="곡명, 아티스트, 세계관, 장르 검색" value="${esc(filters.q)}" autocomplete="off"></label>
   </form>
   <div id="list"></div>${footer()}`;
   setHead(db.site.title);
@@ -185,10 +185,10 @@ function drawList() {
     if (!multi) return `<article class="rel">
       <a class="cover" href="${href(t)}" data-link aria-label="${esc(t.title)} 가사 보기">${img(cover)}</a>
       <div class="info">
-        <h2><a href="${href(t)}" data-link>${esc(t.title)}</a>${explicit(t)}</h2>
-        ${t.subtitle ? `<p class="sub" lang="en">${esc(t.subtitle)}</p>` : ''}
-        <p class="acts">${playable(t) ? playBtn('track', t.id, '재생') : ''}
-          <a class="tb" href="${href(t)}" data-link>${t.lyrics ? '가사 보기' : '곡 보기'}</a></p>
+        <div class="hd"><div>
+          <h2><a href="${href(t)}" data-link>${esc(t.title)}</a>${explicit(t)}</h2>
+          ${t.subtitle ? `<p class="sub" lang="en">${esc(t.subtitle)}</p>` : ''}
+        </div>${playable(t) ? playBtn('track', t.id, '재생') : ''}</div>
         ${who}${dl}
       </div></article>`;
     // 검색 중이거나 결과가 앨범 하나뿐이면 곡이 바로 보이도록 펼쳐 둔다
@@ -196,9 +196,10 @@ function drawList() {
     return `<article class="rel${open ? ' open' : ''}" data-key="${esc(key)}">
       <button class="cover" ${f} aria-label="${esc(a.title)} 곡 목록">${img(cover)}</button>
       <div class="info">
-        <h2><button ${f}>${esc(a.title)}</button></h2>
-        <p class="acts">${ts.some(playable) ? playBtn('albumtoggle', key, '앨범 전체 재생') : ''}
-          <button class="tb fold" ${f}>${ts.length}곡${ic('down')}</button></p>
+        <div class="hd"><div>
+          <h2><button ${f}>${esc(a.title)}</button></h2>
+          <button class="fold" ${f}>${ts.length}곡${ic('down')}</button>
+        </div>${ts.some(playable) ? playBtn('albumtoggle', key, '앨범 전체 재생') : ''}</div>
         <div class="more"${open ? '' : ' hidden'}>
           <ol class="tl${covers ? ' pics' : ''}">${ts.map((x) => `<li><a href="${href(x)}" data-link><i>${x.trackNumber ?? ''}</i>${covers ? img(x, true) : ''}<b>${esc(x.title)}${explicit(x)}</b><i>${fmt(x.duration)}</i></a></li>`).join('')}</ol>
           ${who}${dl}
@@ -241,11 +242,10 @@ function drawTrack() {
   <header class="hero">
     <div class="hero-cover">${pack(t)}</div>
     <div class="hero-text">
-      <h1 style="--len:${len.toFixed(2)}">${esc(t.title)}</h1>
+      <div class="ttl"><h1 style="--len:${len.toFixed(2)}">${esc(t.title)}</h1>${playable(t) ? playBtn('track', t.id, '재생') : ''}</div>
       ${t.subtitle ? `<p class="sub" lang="en">${esc(t.subtitle)}</p>` : ''}
       ${artistName(t) ? `<p class="who">${esc(artistName(t))}</p>` : ''}
-      <p class="acts">${playable(t) ? `${playBtn('track', t.id, '재생')}
-        ${multi ? `<button type="button" class="tb" data-act="album" data-id="${esc(t.album)}">앨범 전체 재생</button>` : ''}
+      <p class="acts">${playable(t) ? `${multi ? `<button type="button" class="tb" data-act="album" data-id="${esc(t.album)}">앨범 전체 재생</button>` : ''}
         <button type="button" class="tb" data-act="enqueue">대기열에 추가</button>
         <button type="button" class="tb" data-act="listen">감상 모드</button>` : ''}
         <button type="button" class="tb" data-act="share">공유</button></p>
