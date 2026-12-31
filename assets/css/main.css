@@ -124,6 +124,7 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4p
 .sec { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 16px; margin-bottom: var(--lh); }
 .sec h3 { font-size: 14px; font-weight: 600; line-height: var(--lh); color: var(--accent); }
 .ln span { display: block; }
+.ln.gap { margin-top: .8em; }
 .ln .t { color: var(--accent); font-size: .92em; }
 .ln .o { font-weight: 500; }
 [data-mode=translation] .ln .t { color: inherit; font-size: 1em; }

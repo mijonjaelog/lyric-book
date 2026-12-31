@@ -64,6 +64,7 @@ foreach ($t in $tracks) {
   if ($t.album -and $albums.id -notcontains $t.album) { Show-Warn "albums.json 에 없는 id: $($t.album)" }
   $who = ($artists | Where-Object { @($t.artists) -contains $_.id } | ForEach-Object { $_.name }) -join ', '
   if (-not $who) { $who = ($albums | Where-Object { $_.id -eq $t.album }).title }
+  if (-not $who) { $who = ($worlds | Where-Object { @($t.worlds)[0] -eq $_.id }).name }
   $desc = if ($t.intro) { @($t.intro)[0] } else { $site.description }
   $cover = if ($t.cover) { $t.cover } else { ($albums | Where-Object { $_.id -eq $t.album }).cover }
   $title = if ($t.shortTitle) { $t.shortTitle } else { $t.title }

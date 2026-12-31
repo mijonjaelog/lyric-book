@@ -7,16 +7,17 @@ const cache = new Map();
 // TXT 원고: [구간] / 원문 / (한국어 번역)
 export function parseText(text) {
   const sections = [];
-  let sec = null, prev = null;
+  let sec = null, prev = null, blank = false;
   for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const line = raw.trim();
-    if (!line) { prev = null; continue; }
+    if (!line) { prev = null; blank = true; continue; }
     const head = line.match(/^\[(.+)\]$/);
     if (head) { sections.push(sec = { label: head[1], lines: [] }); prev = null; continue; }
     if (!sec) sections.push(sec = { label: '', lines: [] });
     const tr = line.match(/^\((.*[가-힣].*)\)$/);
     if (tr && prev) { prev.translation = tr[1]; prev = null; continue; }
-    sec.lines.push(prev = { original: line, translation: null });
+    sec.lines.push(prev = { original: line, translation: null, gap: blank && sec.lines.length > 0 });
+    blank = false;
   }
   return { sections };
 }
@@ -89,7 +90,7 @@ export function renderLyrics(ly, mode, lang = ly.language || 'und') {
       if (mode === 'translation') body = tr ? `<span class="t" lang="ko">${esc(tr)}</span>` : o.replace('class="o', 'class="untranslated o');
       else if (mode === 'bilingual' && tr) body = `${o}<span class="t" lang="ko">(${esc(tr)})</span>`;
       const seek = l.time != null ? ` role="button" tabindex="0" data-time="${l.time}"` : '';
-      return `<p class="ln" data-i="${l.i}"${seek}>${body}</p>`;
+      return `<p class="ln${l.gap ? ' gap' : ''}" data-i="${l.i}"${seek}>${body}</p>`;
     }).join('')}</div></section>`).join('');
 }
 

@@ -50,8 +50,8 @@ export async function load() {
 }
 
 export const artistName = (t) => t.artistObjs.map((a) => (a.nameKo ? `${a.name} (${a.nameKo})` : a.name)).join(', ');
-// 아티스트가 없는 곡(OST 등)은 앨범명으로 대신 표시한다
-export const artistShort = (t) => t.artistObjs.map((a) => a.name).join(', ') || t.albumObj?.title || '';
+// 아티스트가 없는 곡(OST 등)은 앨범명, 앨범도 없으면 세계관 이름으로 대신 표시한다
+export const artistShort = (t) => t.artistObjs.map((a) => a.name).join(', ') || t.albumObj?.title || t.worldObjs[0]?.name || '';
 export const href = (t) => `tracks/${encodeURIComponent(t.slug)}/`;
 export const albumTracks = (id) => db.tracks.filter((t) => t.album && t.album === id)
   .sort((a, b) => (a.discNumber || 1) - (b.discNumber || 1) || (a.trackNumber || 0) - (b.trackNumber || 0));

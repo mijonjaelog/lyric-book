@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--META-->
+<title>Until Christmas Eve | MISTLETOE</title>
+<meta name="description" content="미존재로그의 캐릭터 테마곡, 세계관 OST, 가상 아티스트 음원을 모은 공식 디지털 가사집">
+<link rel="canonical" href="https://mijonjaelog.github.io/lyric-book/tracks/until-christmas-eve/">
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="MIJONJAELOG : LYRIC BOOK">
+<meta property="og:title" content="Until Christmas Eve | MISTLETOE">
+<meta property="og:description" content="미존재로그의 캐릭터 테마곡, 세계관 OST, 가상 아티스트 음원을 모은 공식 디지털 가사집">
+<meta property="og:url" content="https://mijonjaelog.github.io/lyric-book/tracks/until-christmas-eve/">
+<meta property="og:image" content="https://mijonjaelog.github.io/lyric-book/assets/covers/until-christmas-eve.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--/META-->
+<base href="../../">
+<script>
+/* 화면을 전환해도 상대 경로가 유지되도록 사이트 루트를 절대 주소로 고정한다 */
+(function () {
+  var b = document.querySelector("base"), p = location.pathname, m = p.match(/^(.*?\/)tracks\//);
+  if (document.querySelector("meta[name=page-404]"))
+    b.href = m ? m[1] : /\.github\.io$/.test(location.hostname) && p.split("/").length > 2 ? "/" + p.split("/")[1] + "/" : "/";
+  else b.href = b.href;
+})();
+</script>
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<main id="view" tabindex="-1"><p class="notice">불러오는 중</p></main>
+<div id="listen" role="dialog" aria-modal="true" aria-label="감상 모드" hidden></div>
+<aside id="queue" aria-label="재생 대기열" hidden></aside>
+<section id="player" aria-label="음원 플레이어" hidden></section>
+<p id="toast" role="status"></p>
+<noscript><p class="notice">가사와 음원을 보려면 JavaScript를 켜 주세요.</p></noscript>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

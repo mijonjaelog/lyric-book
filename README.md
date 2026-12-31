@@ -76,7 +76,7 @@ Blame it on the night.
 
 ## 로고
 
-`assets/logos/`에 로고를 넣고 `data/site.json`의 `logo`에 경로를 적으면 글자 "미존재로그"이 로고로 바뀝니다.
+`assets/logos/`에 로고를 넣고 `data/site.json`의 `logo`에 경로를 적으면 글자 "미존재로그"가 로고로 바뀝니다.
 
 ## 용량
 

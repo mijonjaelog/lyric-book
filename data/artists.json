@@ -1,3 +1,8 @@
 [
-  { "id": "choi-yo-han", "name": "CHOI YO-HAN", "nameKo": "최요한", "type": "character", "worlds": ["seorim-campus-2019"] }
+  { "id": "choi-yo-han", "name": "CHOI YO-HAN", "nameKo": "최요한", "type": "character", "worlds": ["seorim-campus-2019"] },
+  { "id": "yoon-ha-bin", "name": "YOON HABIN", "nameKo": "윤하빈", "type": "character", "worlds": ["dopamine-sharehouse"] },
+  { "id": "kang-si-heon", "name": "KANG SIHEON", "nameKo": "강시헌", "type": "character", "worlds": ["dopamine-sharehouse"] },
+  { "id": "han-tae-gyeom", "name": "HAN TAEGYEOM", "nameKo": "한태겸", "type": "character", "worlds": ["dopamine-sharehouse"] },
+  { "id": "han-si-woo", "name": "HAN SIWOO", "nameKo": "한시우", "type": "character", "worlds": ["dopamine-sharehouse"] },
+  { "id": "han-hae-on", "name": "HAN HAEON", "nameKo": "한해온", "type": "character", "worlds": ["dopamine-sharehouse"] }
 ]
