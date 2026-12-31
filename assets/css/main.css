@@ -38,9 +38,9 @@ main:focus { outline: 0; }
 .ex { display: inline-block; vertical-align: middle; margin-left: .5em; padding: 0 6px; border: 1px solid currentColor; font: 600 12px/18px Archivo, sans-serif; text-decoration: none; cursor: help; }
 
 /* 메인 */
-.mast { padding: 18px var(--gut) 0; }
-.mast h1 { font-weight: 800; font-stretch: 125%; font-size: 4.95vw; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-.mast .brand { margin-top: 10px; font-weight: 500; font-size: 17px; }
+.mast { padding: 18px var(--gut) 0; display: flex; align-items: baseline; gap: 16px; }
+.mast h1 { font-weight: 800; font-stretch: 125%; font-size: 4.2vw; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.mast .brand { order: -1; flex: none; font-weight: 500; font-size: 14px; }
 .mast .brand img { height: 32px; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin: 26px var(--gut) 0; padding: 6px 0; border-block: 1px solid var(--ink); }
 .tools .search { flex: 1 1 260px; }
@@ -246,6 +246,7 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border: 0; bord
 }
 @media (max-width: 760px) {
   :root { --bar: 68px; }
+  .mast { display: grid; gap: 8px; }
   .mast h1 { font-size: 9.6vw; white-space: normal; }
   .mast h1 span { display: block; white-space: nowrap; }
   .tools { gap: 0 20px; } .tools .search { flex-basis: 100%; border-bottom: 1px solid #ccc; }

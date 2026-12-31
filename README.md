@@ -1,6 +1,6 @@
 # MIJONJAELOG : LYRIC BOOK
 
-미존재록의 디지털 가사집 겸 음원 플레이어입니다. 서버와 빌드 과정 없이 GitHub Pages에서 동작합니다.
+미존재로그의 디지털 가사집 겸 음원 플레이어입니다. 서버와 빌드 과정 없이 GitHub Pages에서 동작합니다.
 
 ## 미리보기
 
@@ -76,7 +76,7 @@ Blame it on the night.
 
 ## 로고
 
-`assets/logos/`에 로고를 넣고 `data/site.json`의 `logo`에 경로를 적으면 글자 "미존재록"이 로고로 바뀝니다.
+`assets/logos/`에 로고를 넣고 `data/site.json`의 `logo`에 경로를 적으면 글자 "미존재로그"이 로고로 바뀝니다.
 
 ## 용량
 
